@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <title> Kris Melanz Art Gallery</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f3ef;
+            color: #222;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 35px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            padding: 30px 5%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .artwork {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .artwork:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .artwork img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .art-info {
+            padding: 18px;
+        }
+
+        .art-info h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .art-info p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Lightbox */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topnav">
+        <a class="active" href="index.html">Home</a>
+        <a href="melanzabout.html">About</a>
+        <a href="melanzportfolio.html">Portfolio</a>
+        <a href="melanzcontact.html">Contact</a>
+    </div>
+    <header>
+        <h1> Kristen Melanz Art Gallery</h1>
+        <p>Provided below is a colletion of my work. It contains both photography and Graphic Design pieces.</p>
+    </header>
+
+    <main class="gallery">
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55707034418_ba4cb87c37_b.jpg"
+                alt="Photography of a landscape with hidden ghost face mask">
+            <div class="art-info">
+                <h3>I see You.</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55705923597_1c5ced3365_b.jpg" alt="skidmore MFG logo design">
+            <div class="art-info">
+                <h3>Skidmore MFG Logo</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55705921877_1ef392f6ef_b.jpg" alt="Wandering Maiden in woods">
+            <div class="art-info">
+                <h3>Wandering Maiden</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55707102249_1abbd3399c_b.jpg" alt="Liquid86 Logo Design">
+            <div class="art-info">
+                <h3>Liquid86 Logo</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55705923372_bc64be3474_b.jpg" alt="Gothic Woman in Woods">
+            <div class="art-info">
+                <h3>Gothic Woman</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55707323705_335f4d19cc_b.jpg"
+                alt="Holiday Portrait of a family">
+            <div class="art-info">
+                <h3>Holiday Portrait</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55705923512_d928261efd_b.jpg" alt="Badland Bound Logo Design">
+            <div class="art-info">
+                <h3>Badland Bound Logo</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+        <div class="artwork">
+            <img src="https://live.staticflickr.com/65535/55707322810_619aac2890_b.jpg" alt="Maiden and River in woods">
+            <div class="art-info">
+                <h3>Maiden and River</h3>
+                <p>Artist: Kristen Melanz</p>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close" id="close">&times;</span>
+        <img id="lightbox-img" src="" alt="Enlarged artwork">
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Art Gallery. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const artworks = document.querySelectorAll(".artwork");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const closeBtn = document.getElementById("close");
+
+        artworks.forEach(artwork => {
+            artwork.addEventListener("click", () => {
+                const img = artwork.querySelector("img");
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("active");
+            });
+        });
+
+        closeBtn.addEventListener("click", () => {
+            lightbox.classList.remove("active");
+        });
+
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                lightbox.classList.remove("active");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
